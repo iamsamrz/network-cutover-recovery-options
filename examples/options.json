@@ -1,0 +1,22 @@
+{
+  "required_checks": {
+    "joint-validation": ["site-a-reachability", "site-b-routing-neighbor"]
+  },
+  "options": [
+    {
+      "id": "parallel-validation",
+      "task": "joint-validation",
+      "lanes": [
+        {"id": "site-a-validation", "minutes": 5, "checks": ["site-a-reachability"]},
+        {"id": "site-b-validation", "minutes": 10, "checks": ["site-b-routing-neighbor"]}
+      ]
+    },
+    {
+      "id": "skip-site-b",
+      "task": "joint-validation",
+      "lanes": [
+        {"id": "site-a-validation", "minutes": 5, "checks": ["site-a-reachability"]}
+      ]
+    }
+  ]
+}

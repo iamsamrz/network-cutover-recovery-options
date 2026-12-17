@@ -1,0 +1,7 @@
+[run]
+branch = True
+parallel = True
+source = recovery_options
+
+[report]
+precision = 1
